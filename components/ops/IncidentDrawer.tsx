@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Activity, BookOpen, Check, Clock3, Plus, ShieldCheck, X } from "lucide-react";
 import { actionProgress, formatAge, formatDuration, isExpired, MITIGATE_TARGET_MIN, slaUsed } from "@/lib/ops/engine";
 import { PRIORITIES, STATUSES, type ActionKind, type Incident, type Remediation } from "@/lib/ops/types";
+import { AiPostmortem } from "./AiPostmortem";
 import { useOps } from "./store";
 
 const KIND_LABEL: Record<ActionKind, string> = { rollback: "Rollback", failover: "Failover", scale: "Scale / restart", flag: "Feature flag" };
@@ -104,6 +105,8 @@ export function IncidentDrawer({ incident, onClose }: { incident: Incident; onCl
               <button disabled={!note.trim()}>Log</button>
             </form>
           </section>
+
+          <AiPostmortem key={incident.id} incident={incident} />
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>
     </DialogPrimitive.Root>

@@ -153,3 +153,9 @@ footer small kbd{margin:0 2px}
 .service-grid,.runbooks{grid-template-columns:1fr}
 }
 .identified:before{background:#ffc758}
+.ai-postmortem>p{margin:12px 0 0;font-size:13px;line-height:1.55}
+.ai-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ai-output{white-space:pre-wrap;font-size:13px;line-height:1.7;font-family:inherit;background:#0b0d0b;border:1px solid var(--line);padding:16px;margin:16px 0 0;color:var(--ink)}
+.ai-error{color:var(--orange);font-size:13px;margin:14px 0 0}
+.caret{color:var(--lime);animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.caret{animation:none}}
