@@ -46,6 +46,14 @@ export async function handleAiPostmortem(request: Request, env: AiEnv): Promise<
     return json(400, { error: "Invalid JSON." });
   }
   if (!isPostmortemRequest(body)) return json(400, { error: "Missing incident details." });
+  // Build the prompt up front: a request that passes the shape check but has malformed items
+  // must get a clear 400, not crash the function.
+  let userMessage: string;
+  try {
+    userMessage = postmortemUserMessage(body);
+  } catch {
+    return json(400, { error: "Malformed request." });
+  }
 
   const base = (env.AI_BASE_URL || env.OPENAI_BASE_URL || GEMINI_BASE_URL).replace(/\/$/, "");
   const isAzure = base.includes(".azure.com");
@@ -68,7 +76,7 @@ export async function handleAiPostmortem(request: Request, env: AiEnv): Promise<
       max_tokens: 1100,
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
-        { role: "user", content: postmortemUserMessage(body) },
+        { role: "user", content: userMessage },
       ],
     }),
   });
